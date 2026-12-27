@@ -1,6 +1,7 @@
 import { Page, Locator } from '@playwright/test'
 import { BasePage } from './base.page'
 import { CategoryComponent } from './components/category.component'
+import { FooterComponent } from './components/footer.component'
 
 export class HomePage extends BasePage {
   readonly heroHeading: Locator
@@ -11,6 +12,7 @@ export class HomePage extends BasePage {
   readonly featuredProductsHeading: Locator
 
   readonly categories: CategoryComponent
+  readonly footer: FooterComponent
 
   readonly newsletterInput: Locator
   readonly subscribeButton: Locator
@@ -39,6 +41,7 @@ export class HomePage extends BasePage {
     })
 
     this.categories = new CategoryComponent(page)
+    this.footer = new FooterComponent(page)
 
     this.newsletterInput = page.getByPlaceholder('you@example.com')
     this.subscribeButton = page.getByRole('button', {
